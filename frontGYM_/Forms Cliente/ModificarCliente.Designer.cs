@@ -40,9 +40,12 @@
             Telefono = new TextBox();
             label6 = new Label();
             label1 = new Label();
-            textBox1 = new TextBox();
+            comboBoxSuscripcion = new ComboBox();
             button1 = new Button();
-            button2 = new Button();
+            buttonEliminar = new Button();
+            label7 = new Label();
+            Dni = new TextBox();
+            checkBoxActivo = new CheckBox();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
@@ -154,12 +157,13 @@
             label1.TabIndex = 22;
             label1.Text = "Tipo Suscripcion";
             // 
-            // textBox1
+            // comboBoxSuscripcion
             // 
-            textBox1.Location = new Point(157, 255);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(203, 27);
-            textBox1.TabIndex = 23;
+            comboBoxSuscripcion.FormattingEnabled = true;
+            comboBoxSuscripcion.Location = new Point(157, 255);
+            comboBoxSuscripcion.Name = "comboBoxSuscripcion";
+            comboBoxSuscripcion.Size = new Size(203, 28);
+            comboBoxSuscripcion.TabIndex = 23;
             // 
             // button1
             // 
@@ -171,26 +175,57 @@
             button1.TabIndex = 31;
             button1.Text = "Modificar!";
             button1.UseVisualStyleBackColor = false;
+            button1.Click += button1_Click;
             // 
-            // button2
+            // buttonEliminar
             // 
-            button2.BackColor = SystemColors.ControlDark;
-            button2.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button2.Location = new Point(157, 393);
-            button2.Name = "button2";
-            button2.Size = new Size(203, 37);
-            button2.TabIndex = 33;
-            button2.Text = "Eliminar!";
-            button2.UseVisualStyleBackColor = false;
+            buttonEliminar.BackColor = SystemColors.ControlDark;
+            buttonEliminar.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            buttonEliminar.Location = new Point(157, 393);
+            buttonEliminar.Name = "buttonEliminar";
+            buttonEliminar.Size = new Size(203, 37);
+            buttonEliminar.TabIndex = 33;
+            buttonEliminar.Text = "Eliminar!";
+            buttonEliminar.UseVisualStyleBackColor = false;
+            buttonEliminar.Click += buttonEliminar_Click;
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new Point(69, 295);
+            label7.Name = "label7";
+            label7.Size = new Size(35, 20);
+            label7.TabIndex = 34;
+            label7.Text = "DNI";
+            // 
+            // Dni
+            // 
+            Dni.Location = new Point(157, 292);
+            Dni.Name = "Dni";
+            Dni.Size = new Size(203, 27);
+            Dni.TabIndex = 35;
+            // 
+            // checkBoxActivo
+            // 
+            checkBoxActivo.AutoSize = true;
+            checkBoxActivo.Location = new Point(157, 450);
+            checkBoxActivo.Name = "checkBoxActivo";
+            checkBoxActivo.Size = new Size(75, 24);
+            checkBoxActivo.TabIndex = 36;
+            checkBoxActivo.Text = "Activo";
+            checkBoxActivo.UseVisualStyleBackColor = true;
             // 
             // ModificarCliente
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1009, 546);
-            Controls.Add(button2);
+            Controls.Add(checkBoxActivo);
+            Controls.Add(Dni);
+            Controls.Add(label7);
+            Controls.Add(buttonEliminar);
             Controls.Add(button1);
-            Controls.Add(textBox1);
+            Controls.Add(comboBoxSuscripcion);
             Controls.Add(label1);
             Controls.Add(label6);
             Controls.Add(Telefono);
@@ -224,8 +259,11 @@
         private TextBox Telefono;
         private Label label6;
         private Label label1;
-        private TextBox textBox1;
+        private ComboBox comboBoxSuscripcion;
         private Button button1;
-        private Button button2;
+        private Button buttonEliminar;
+        private Label label7;
+        private TextBox Dni;
+        private CheckBox checkBoxActivo;
     }
 }

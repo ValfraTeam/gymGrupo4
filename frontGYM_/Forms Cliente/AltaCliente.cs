@@ -43,27 +43,21 @@ namespace frontGYM_
                     return;
                 }
 
-                // Crear cliente (sin suscripción)
+                // Crear cliente con suscripción asignada directamente
                 var nuevoCliente = new Cliente
                 {
                     Dni = int.Parse(Dni.Text),
                     Direccion = Direccion.Text,
                     Nombre = Nombre.Text.Trim(),
                     Apellido = Apellido.Text.Trim(),
-                    Telefono = int.Parse(Telefono.Text)
+                    Telefono = int.Parse(Telefono.Text),
+                    SuscripcionId = tipoSuscripcion.Id,  // Asignar directamente el ID de la suscripción
+                    FechaInicio = FechaInicio.Value,     // Usar la fecha seleccionada
+                    EstaActivo = true  // Se establecerá automáticamente en el repositorio, pero es buena práctica
                 };
 
-                var fechaInicio = FechaInicio.Value;
-                // Calcular fecha de fin por defecto por 1 mes
-                var fechaFin = fechaInicio.AddMonths(1);
-
-                // Usar el nuevo método que maneja la relación N:M
-                SuscripcionClienteRepository.AgregarClienteConSuscripcion(
-                    nuevoCliente,
-                    tipoSuscripcion.Id,
-                    fechaInicio,
-                    fechaFin
-                );
+                // Usar el método simplificado del ClienteRepository
+                ClienteRepository.AgregarCliente(nuevoCliente);
 
                 MessageBox.Show("Cliente registrado con éxito.");
                 this.Close();
@@ -80,7 +74,8 @@ namespace frontGYM_
 
         private void AltaCliente_Load(object sender, EventArgs e)
         {
-            comboBox1.DataSource = SuscripcionRepository.ObtenerSuscripciones();
+            // Cargar solo suscripciones activas en el comboBox
+            comboBox1.DataSource = SuscripcionRepository.ObtenerSuscripcionesActivas();
             comboBox1.DisplayMember = "Nombre";
         }
     }

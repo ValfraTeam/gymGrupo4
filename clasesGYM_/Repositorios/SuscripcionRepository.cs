@@ -14,6 +14,9 @@ namespace clasesGYM_.Repositorios
         {
             using (var context = new AplicationDbContext())
             {
+                // Garantizar que la suscripción se cree como activa
+                suscripcion.EstaActivo = true;
+                
                 context.Suscripciones.Add(suscripcion);
                 context.SaveChanges();
             }
@@ -29,6 +32,15 @@ namespace clasesGYM_.Repositorios
             }
         }
 
+        // METODO: Obtener solo suscripciones activas
+        public static List<Suscripcion> ObtenerSuscripcionesActivas()
+        {
+            using (var context = new AplicationDbContext())
+            {
+                return context.Suscripciones.Where(s => s.EstaActivo == true).ToList();
+            }
+        }
+
         // METODO: Obtener una suscripcion especifica por su ID
         public static Suscripcion ObtenerSuscripcion(int suscripcionId)
         {
@@ -38,7 +50,7 @@ namespace clasesGYM_.Repositorios
             }
         }
 
-        // METODO: Eliminar una suscripcion de la base de datos por ID
+        // METODO: Eliminar una suscripcion (eliminación lógica - desactivar)
         public static void EliminarSuscripcion(int id)
         {
             using (var context = new AplicationDbContext())
@@ -46,7 +58,8 @@ namespace clasesGYM_.Repositorios
                 var suscripcion = context.Suscripciones.Find(id);
                 if (suscripcion != null)
                 {
-                    context.Suscripciones.Remove(suscripcion);
+                    // Eliminación lógica: solo desactivar la suscripción
+                    suscripcion.EstaActivo = false;
                     context.SaveChanges();
                 }
             }
@@ -62,6 +75,7 @@ namespace clasesGYM_.Repositorios
                 {
                     suscripcionExistente.Nombre = suscripcion.Nombre;
                     suscripcionExistente.Precio = suscripcion.Precio;
+                    suscripcionExistente.EstaActivo = suscripcion.EstaActivo;
                     context.SaveChanges();
                 }
             }

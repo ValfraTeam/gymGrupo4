@@ -36,8 +36,8 @@
             Nombre = new TextBox();
             Id = new TextBox();
             label1 = new Label();
-            button1 = new Button();
-            button2 = new Button();
+            buttonModificar = new Button();
+            buttonEliminar = new Button();
             Volver = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
@@ -111,29 +111,29 @@
             label1.TabIndex = 27;
             label1.Text = "Id";
             // 
-            // button1
+            // buttonModificar
             // 
-            button1.BackColor = SystemColors.ScrollBar;
-            button1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button1.Location = new Point(99, 282);
-            button1.Name = "button1";
-            button1.Size = new Size(219, 36);
-            button1.TabIndex = 31;
-            button1.Text = "Modificar!";
-            button1.UseVisualStyleBackColor = false;
-            button1.Click += button1_Click;
+            buttonModificar.BackColor = SystemColors.ScrollBar;
+            buttonModificar.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            buttonModificar.Location = new Point(99, 282);
+            buttonModificar.Name = "buttonModificar";
+            buttonModificar.Size = new Size(219, 36);
+            buttonModificar.TabIndex = 31;
+            buttonModificar.Text = "Modificar!";
+            buttonModificar.UseVisualStyleBackColor = false;
+            buttonModificar.Click += buttonModificar_Click;
             // 
-            // button2
+            // buttonEliminar
             // 
-            button2.BackColor = SystemColors.ControlDark;
-            button2.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button2.Location = new Point(99, 366);
-            button2.Name = "button2";
-            button2.Size = new Size(219, 38);
-            button2.TabIndex = 33;
-            button2.Text = "Eliminar!";
-            button2.UseVisualStyleBackColor = false;
-            button2.Click += button2_Click;
+            buttonEliminar.BackColor = SystemColors.ControlDark;
+            buttonEliminar.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            buttonEliminar.Location = new Point(99, 366);
+            buttonEliminar.Name = "buttonEliminar";
+            buttonEliminar.Size = new Size(219, 38);
+            buttonEliminar.TabIndex = 33;
+            buttonEliminar.Text = "Eliminar!";
+            buttonEliminar.UseVisualStyleBackColor = false;
+            buttonEliminar.Click += buttonEliminar_Click;
             // 
             // Volver
             // 
@@ -154,8 +154,8 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(933, 486);
             Controls.Add(Volver);
-            Controls.Add(button2);
-            Controls.Add(button1);
+            Controls.Add(buttonEliminar);
+            Controls.Add(buttonModificar);
             Controls.Add(label1);
             Controls.Add(Id);
             Controls.Add(Precio);
@@ -182,8 +182,8 @@
         private TextBox Nombre;
         private TextBox Id;
         private Label label1;
-        private Button button1;
-        private Button button2;
+        private Button buttonModificar;
+        private Button buttonEliminar;
         private Button Volver;
     }
 }

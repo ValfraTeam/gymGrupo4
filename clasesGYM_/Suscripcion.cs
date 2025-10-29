@@ -11,8 +11,6 @@ namespace clasesGYM_
         public int Id { get; set; }
         public string Nombre { get; set; }
         public decimal Precio { get; set; }
-
-        // Navegación N:M a través de SuscripcionCliente
-        public List<SuscripcionCliente> Clientes { get; set; } = new List<SuscripcionCliente>();
+        public bool EstaActivo { get; set; }
     }
 }

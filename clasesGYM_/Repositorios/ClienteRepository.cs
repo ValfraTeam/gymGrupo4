@@ -9,9 +9,7 @@ namespace clasesGYM_.Repositorios
 {
     public class ClienteRepository
     {
-        // MÉTODO: Agregar cliente - no se usa porque se diseñó
-        // que hay que agregar un cliente con una suscripción directamente
-        // por ende el agregado de cliente se hace en SuscripcionClienteRepository
+        // MÉTODO: Agregar cliente
         public static void AgregarCliente(Cliente cliente)
         {
             using (var context = new AplicationDbContext())
@@ -23,6 +21,9 @@ namespace clasesGYM_.Repositorios
                     throw new InvalidOperationException($"Ya existe un cliente con el DNI '{cliente.Dni}'");
                 }
 
+                // Garantizar que el cliente se cree como activo
+                cliente.EstaActivo = true;
+                
                 context.Clientes.Add(cliente);
                 context.SaveChanges();
             }
@@ -46,6 +47,15 @@ namespace clasesGYM_.Repositorios
             }
         }
 
+        // MÉTODO: Obtener solo clientes activos
+        public static List<Cliente> ObtenerClientesActivos()
+        {
+            using (var context = new AplicationDbContext())
+            {
+                return context.Clientes.Where(c => c.EstaActivo == true).ToList();
+            }
+        }
+
         // MÉTODO: Actualizar datos del cliente
         public static void ActualizarCliente(Cliente cliente)
         {
@@ -58,12 +68,15 @@ namespace clasesGYM_.Repositorios
                     clienteExistente.Apellido = cliente.Apellido;
                     clienteExistente.Direccion = cliente.Direccion;
                     clienteExistente.Telefono = cliente.Telefono;
+                    clienteExistente.SuscripcionId = cliente.SuscripcionId;
+                    // FechaInicio NO se modifica - se mantiene la fecha original
+                    clienteExistente.EstaActivo = cliente.EstaActivo;
                     context.SaveChanges();
                 }
             }
         }
 
-        // MÉTODO: Eliminar cliente
+        // MÉTODO: Eliminar cliente (eliminación lógica - desactivar)
         public static void EliminarCliente(int clienteId)
         {
             using (var context = new AplicationDbContext())
@@ -71,7 +84,8 @@ namespace clasesGYM_.Repositorios
                 var cliente = context.Clientes.Find(clienteId);
                 if (cliente != null)
                 {
-                    context.Clientes.Remove(cliente);
+                    // Eliminación lógica: solo desactivar el cliente
+                    cliente.EstaActivo = false;
                     context.SaveChanges();
                 }
             }
